@@ -16,6 +16,24 @@
       "revId": "41ad4edea92b4183195c978d760c138d41e7be30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c649e7_6d287724",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1269249
+      },
+      "writtenOn": "2018-01-26T12:28:01Z",
+      "side": 1,
+      "message": "Ideally it would just be **/*.java for both targets. The problem with that is that apksig doesn\u0027t build correctly for device (there\u0027s a weird compile error with BigInteger.longValueExact which I was unable to resolve). I\u0027m happy to split things up so this is tidier but I was thinking it would be better to leave it as is, come back to the apksig build error and then make it **/*.java here afterwards?",
+      "parentUuid": "dc50c0b0_f453b40b",
+      "revId": "41ad4edea92b4183195c978d760c138d41e7be30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
