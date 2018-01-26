@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc50c0b0_f453b40b",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1056183
+      },
+      "writtenOn": "2018-01-26T12:22:04Z",
+      "side": 1,
+      "message": "Would it be better to split this up in to two modules / source directories? It seems strange to compile part of the sources in one target and all of them in another.",
+      "revId": "41ad4edea92b4183195c978d760c138d41e7be30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
