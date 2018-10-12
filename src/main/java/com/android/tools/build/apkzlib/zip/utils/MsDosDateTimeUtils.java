@@ -19,6 +19,7 @@ package com.android.tools.build.apkzlib.zip.utils;
 import com.google.common.base.Verify;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 
 /** Yes. This actually refers to MS-DOS in 2015. That's all I have to say about legacy stuff. */
 public class MsDosDateTimeUtils {
@@ -32,7 +33,11 @@ public class MsDosDateTimeUtils {
    * @return a Calendar instance
    */
   private static Calendar getCalendarFromTime(long time) {
-    Calendar c = Calendar.getInstance();
+    /**
+     * Always pass a Locale to create a Calendar instance to avoid default locale
+     * impacting result.
+     */
+    Calendar c = Calendar.getInstance(Locale.ENGLISH);
     c.setTime(new Date(time));
     return c;
   }
