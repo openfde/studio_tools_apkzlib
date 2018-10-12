@@ -26,14 +26,25 @@ public class MsDosDateTimeUtils {
   private MsDosDateTimeUtils() {}
 
   /**
+   * Returns an instance of Calendar with specified time.
+   *
+   * @param time the time value
+   * @return a Calendar instance
+   */
+  private static Calendar getCalendarFromTime(long time) {
+    Calendar c = Calendar.getInstance();
+    c.setTime(new Date(time));
+    return c;
+  }
+
+  /**
    * Packs java time value into an MS-DOS time value.
    *
    * @param time the time value
    * @return the MS-DOS packed time
    */
   public static int packTime(long time) {
-    Calendar c = Calendar.getInstance();
-    c.setTime(new Date(time));
+    Calendar c = MsDosDateTimeUtils.getCalendarFromTime(time);
 
     int seconds = c.get(Calendar.SECOND);
     int minutes = c.get(Calendar.MINUTE);
@@ -66,8 +77,7 @@ public class MsDosDateTimeUtils {
    * @return the MS-DOS packed date
    */
   public static int packDate(long time) {
-    Calendar c = Calendar.getInstance();
-    c.setTime(new Date(time));
+    Calendar c = MsDosDateTimeUtils.getCalendarFromTime(time);
 
     /*
      * Even MS-DOS used 1 for January. Someone wasn't really thinking when they decided on Java
