@@ -1846,6 +1846,29 @@ public class ZFileTest {
     assertThat(closed.get()).isTrue();
   }
 
+  @Test
+  public void storeMoreThan20MBEntries() throws Exception {
+    final int MORE_THAN_20MB = 21*1024*1024;
+    InputStream stream = new ByteArrayInputStream(new byte[MORE_THAN_20MB]);
+
+    File zipA = new File(temporaryFolder.getRoot(), "a.zip");
+    try (ZFile zf = new ZFile(zipA)) {
+      zf.add("foo", stream, false);
+    }
+
+    File zipB = new File(temporaryFolder.getRoot(), "b.zip");
+    try (ZFile zfA = new ZFile(zipA, new ZFileOptions(), true);
+         ZFile zfB = new ZFile(zipB)) {
+      zfB.mergeFrom(zfA, s -> false);
+
+      StoredEntry fooEntryA = zfA.get("foo");
+      StoredEntry fooEntryB = zfB.get("foo");
+
+      assertThat(fooEntryA.read()).hasLength(MORE_THAN_20MB);
+      assertThat(fooEntryB.read()).hasLength(MORE_THAN_20MB);
+    }
+  }
+
   private static class DelegateByteStorage implements ByteStorage {
     private final ByteStorage delegate;
 
