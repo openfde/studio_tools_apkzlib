@@ -205,7 +205,7 @@ class CentralDirectory {
 
     CentralDirectory directory = new CentralDirectory(file);
 
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; bytes.hasRemaining(); i++) {
       try {
         directory.readEntry(bytes, storage);
       } catch (IOException e) {
