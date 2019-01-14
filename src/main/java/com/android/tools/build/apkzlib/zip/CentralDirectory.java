@@ -186,38 +186,39 @@ class CentralDirectory {
   /**
    * Reads the central directory data from a zip file, parses it, and creates the in-memory
    * structure representing the directory.
+   * Note: This method does not read record count from the {@link Eocd}, because even a legacy zip file
+   * can contain more than 65535 entries.
    *
    * @param bytes the data of the central directory; the directory is read from the buffer's current
    *     position; when this method terminates, the buffer's position is the first byte after the
    *     directory
-   * @param count the number of entries expected in the central directory (usually read from the
-   *     {@link Eocd}).
    * @param file the zip file this central directory belongs to
    * @param storage the storage used to generate sources with entry data
    * @return the central directory
    * @throws IOException failed to read data from the zip, or the central directory is corrupted or
    *     has unsupported features
    */
-  static CentralDirectory makeFromData(ByteBuffer bytes, int count, ZFile file, ByteStorage storage)
+  static CentralDirectory makeFromData(ByteBuffer bytes, ZFile file, ByteStorage storage)
       throws IOException {
     Preconditions.checkNotNull(bytes, "bytes == null");
-    Preconditions.checkArgument(count >= 0, "count < 0");
+    int entryIndex = 0;
 
     CentralDirectory directory = new CentralDirectory(file);
 
-    for (int i = 0; i < count; i++) {
+    while (bytes.hasRemaining()) {
       try {
         directory.readEntry(bytes, storage);
       } catch (IOException e) {
         throw new IOException(
             "Failed to read directory entry index "
-                + i
+                + entryIndex
                 + " (total "
                 + "directory bytes read: "
                 + bytes.position()
                 + ").",
             e);
       }
+      entryIndex++;
     }
 
     return directory;
