@@ -205,7 +205,9 @@ class CentralDirectory {
 
     CentralDirectory directory = new CentralDirectory(file);
 
-    for (int i = 0; i < count; i++) {
+    // When zip entry count exceeds 65535, entire entries cannot be read.
+    // Therefore it should be trying to read full entry as possible.
+    for (int i = 0; bytes.hasRemaining(); i++) {
       try {
         directory.readEntry(bytes, storage);
       } catch (IOException e) {
