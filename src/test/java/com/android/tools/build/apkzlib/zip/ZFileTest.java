@@ -1869,6 +1869,14 @@ public class ZFileTest {
     }
   }
 
+  @Test
+  public void legacyZipEntriesCount65560() throws Exception {
+    File testZip = ZipTestUtils.cloneRsrc("legacy-zip-65560-entries.zip", temporaryFolder);
+    try (ZFile zf = new ZFile(testZip)) {
+      assertEquals(65560, zf.entries().size());
+    }
+  }
+
   private static class DelegateByteStorage implements ByteStorage {
     private final ByteStorage delegate;
 
