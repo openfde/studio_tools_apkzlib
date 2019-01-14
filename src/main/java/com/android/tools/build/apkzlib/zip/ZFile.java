@@ -790,7 +790,7 @@ public class ZFile implements Closeable {
 
     CentralDirectory directory =
         CentralDirectory.makeFromData(
-            ByteBuffer.wrap(directoryData), eocd.getTotalRecords(), this, storage);
+            ByteBuffer.wrap(directoryData), this, storage);
     if (eocd.getDirectorySize() > 0) {
       directoryEntry =
           map.add(
