@@ -1480,6 +1480,8 @@ public class ZFile implements Closeable {
 
     Eocd eocd = eocdEntry.getStore();
     Preconditions.checkNotNull(eocd, "eocd == null");
+    // check overflow eocd total record when write zipfile
+    Preconditions.checkState(eocd.getTotalRecords() < Math.pow(2, 16), "too many entries on zip");
 
     byte[] eocdBytes = eocd.toBytes();
     long eocdOffset = eocdEntry.getStart();

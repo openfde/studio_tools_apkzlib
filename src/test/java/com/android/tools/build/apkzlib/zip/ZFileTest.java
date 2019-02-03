@@ -1869,6 +1869,37 @@ public class ZFileTest {
     }
   }
 
+  @Test
+  public void count65536Entries() throws Exception {
+    File testZip = ZipTestUtils.cloneRsrc("entry-65536.zip", temporaryFolder);
+    try (ZFile zf = new ZFile(testZip)) {
+      assertEquals(65536, zf.entries().size());
+    }
+  }
+
+  @Test
+  public void cannotAddMoreThan65535Entries() throws Exception {
+    InputStream stream = new ByteArrayInputStream(new byte[1]);
+    File testZip = ZipTestUtils.cloneRsrc("entry-65536.zip", temporaryFolder);
+    try (ZFile zf = new ZFile(testZip)) {
+      zf.add("foo", stream, false);
+      zf.update();
+      fail();
+    } catch (IllegalArgumentException e) {
+      assertTrue(Throwables.getStackTraceAsString(e).contains("> 0x0000ffff"));
+    }
+  }
+
+  @Test
+  public void invalidEocdCountEntries() throws Exception {
+    File testZip = ZipTestUtils.cloneRsrc("invalid-entry-65536.zip", temporaryFolder);
+    try (ZFile zf = new ZFile(testZip)) {
+      fail();
+    } catch (IOException e) {
+      assertTrue(Throwables.getStackTraceAsString(e).contains("Eocd count is invalid"));
+    }
+  }
+
   private static class DelegateByteStorage implements ByteStorage {
     private final ByteStorage delegate;
 

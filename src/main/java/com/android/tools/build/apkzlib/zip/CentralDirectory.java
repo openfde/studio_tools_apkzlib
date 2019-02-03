@@ -205,7 +205,9 @@ class CentralDirectory {
 
     CentralDirectory directory = new CentralDirectory(file);
 
-    for (int i = 0; i < count; i++) {
+    // Note: a legacy zip file can contain more than 65535 entries.
+    int i = 0;
+    for ( ; bytes.hasRemaining(); i++) {
       try {
         directory.readEntry(bytes, storage);
       } catch (IOException e) {
@@ -218,6 +220,12 @@ class CentralDirectory {
                 + ").",
             e);
       }
+    }
+    if ((i % Math.pow(2, 16)) != count) {
+        throw new IOException(
+            "Eocd count is invalid:"
+                + " count = " + count
+                + " entries = " + i);
     }
 
     return directory;
