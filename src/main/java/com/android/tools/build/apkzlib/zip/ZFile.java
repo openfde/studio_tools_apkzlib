@@ -502,12 +502,7 @@ public class ZFile implements Closeable {
 
         try {
             if (state != ZipFileState.CLOSED) {
-                long rafSize = raf.length();
-                if (rafSize > Integer.MAX_VALUE) {
-                    throw new IOException("File exceeds size limit of " + Integer.MAX_VALUE + ".");
-                }
-
-                map.extend(Ints.checkedCast(rafSize));
+                map.extend(raf.length());
                 readData();
             }
 
@@ -732,9 +727,9 @@ public class ZFile implements Closeable {
          * we will keep the last exception in case we don't find any signature.
          */
         Eocd eocd = null;
-        int foundEocdSignature = -1;
+        long foundEocdSignature = -1;
         IOException errorFindingSignature = null;
-        int eocdStart = -1;
+        long eocdStart = -1;
 
         for (int endIdx = last.length - MIN_EOCD_SIZE; endIdx >= 0 && foundEocdSignature == -1;
                 endIdx--) {
@@ -752,11 +747,11 @@ public class ZFile implements Closeable {
 
                 foundEocdSignature = endIdx;
                 ByteBuffer eocdBytes =
-                        ByteBuffer.wrap(last, foundEocdSignature, last.length - foundEocdSignature);
+                        ByteBuffer.wrap(last, Ints.checkedCast(foundEocdSignature), Ints.checkedCast(last.length - foundEocdSignature));
 
                 try {
                     eocd = new Eocd(eocdBytes);
-                    eocdStart = Ints.checkedCast(raf.length() - lastToRead + foundEocdSignature);
+                    eocdStart = raf.length() - lastToRead + foundEocdSignature;
 
                     /*
                      * Make sure the EOCD takes the whole file up to the end. Log an error if it
@@ -794,7 +789,7 @@ public class ZFile implements Closeable {
          * Look for the Zip64 central directory locator. If we find it, then this file is a Zip64
          * file and we do not support it.
          */
-        int zip64LocatorStart = eocdStart - ZIP64_EOCD_LOCATOR_SIZE;
+        long zip64LocatorStart = eocdStart - ZIP64_EOCD_LOCATOR_SIZE;
         if (zip64LocatorStart >= 0) {
             byte[] possibleZip64Locator = new byte[4];
             directFullyRead(zip64LocatorStart, possibleZip64Locator);
@@ -1211,8 +1206,8 @@ public class ZFile implements Closeable {
                 continue;
             }
 
-            int localExtraSize =
-                    storedEntry.getLocalExtra().size() + Ints.checkedCast(before.getSize());
+            long localExtraSize =
+                    storedEntry.getLocalExtra().size() + before.getSize();
             if (localExtraSize > MAX_LOCAL_EXTRA_FIELD_CONTENTS_SIZE) {
                 /*
                  * This entry is too far from the previous one. Remove it and re-add it to the
