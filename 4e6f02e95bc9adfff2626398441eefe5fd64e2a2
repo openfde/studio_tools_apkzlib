@@ -25,6 +25,32 @@
       },
       "revId": "4e6f02e95bc9adfff2626398441eefe5fd64e2a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019461379",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1955282?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ff6470de_66395c90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-20T01:12:38Z",
+      "side": 1,
+      "message": "Unrecognized finding :\nlicenses...licenses\n",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "4e6f02e95bc9adfff2626398441eefe5fd64e2a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
